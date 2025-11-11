@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grades</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Student Login</h2>
+        <form id="loginForm">
+            <label for="studentId">Student ID:</label>
+            <input type="text" id="studentId" required>
+            <label for="password">Password:</label>
+            <input type="password" id="password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p id="errorMessage" class="error"></p>
+    </div>
+
+    <div class="grades-container" id="gradesContainer" style="display:none;">
+        <h2>Student Grades</h2>
+        <p><strong>Full Name:</strong> <span id="fullName"></span></p>
+        <p><strong>Age:</strong> <span id="age"></span></p>
+        <p><strong>Sex:</strong> <span id="sex"></span></p>
+        <p><strong>School:</strong> GUTAD NATIONAL HIGHSCHOOL</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody id="gradesTable"></tbody>
+        </table>
+        <p><strong>Average Grade:</strong> <span id="averageGrade"></span></p>
+        <button id="logoutBtn">Logout</button>
+    </div>
+
+    <script>
+        const students = [
+            {
+                id: "101",
+                password: "Karelllll",
+                fullName: "Karel Enriquez",
+                age: 17,
+                sex: "Female",
+                grades: {
+                    "Capstone Project": 99,
+                    "Physics 2": 98,
+                    "Pagbasa at Pagsulat": 96,
+                    "Entrepreneurship": 99,
+                    "Contemporary Arts": 98,
+                    "III": 96,
+                    "MIL": 99,
+                    "HOPE 4": 98
+                }
+            },
+            {
+                id: "102",
+                password: "pitong",
+                fullName: "Fritz Nigel",
+                age: 17,
+                sex: "Male",
+                grades: {
+                    "Capstone Project": 99,
+                    "Physics 2": 98,
+                    "Pagbasa at Pagsulat": 96,
+                    "Entrepreneurship": 99,
+                    "Contemporary Arts": 98,
+                    "III": 96,
+                    "MIL": 99,
+                    "HOPE 4": 98
+                }
+            },
+            {
+                id: "103",
+                password: "Pungakmypalayaw",
+                fullName: "Ghenela Paule",
+                age: 18,
+                sex: "Female",
+                grades: {
+                    "Capstone Project": 99,
+                    "Physics 2": 98,
+                    "Pagbasa at Pagsulat": 96,
+                    "Entrepreneurship": 99,
+                    "Contemporary Arts": 98,
+                    "III": 96,
+                    "MIL": 99,
+                    "HOPE 4": 98
+                }
+            },
+            {
+                id: "104",
+                password: "LorenzzZz",
+                fullName: "Lorenz Carpo",
+                age: 18,
+                sex: "Male",
+                grades: {
+                    "Capstone Project": 99,
+                    "Physics 2": 98,
+                    "Pagbasa at Pagsulat": 96,
+                    "Entrepreneurship": 99,
+                    "Contemporary Arts": 98,
+                    "III": 96,
+                    "MIL": 99,
+                    "HOPE 4": 98
+                }
+            }
+        ];
+
+        const loginForm = document.getElementById("loginForm");
+        const gradesContainer = document.getElementById("gradesContainer");
+        const errorMessage = document.getElementById("errorMessage");
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        loginForm.addEventListener("submit", function(e){
+            e.preventDefault();
+            const id = document.getElementById("studentId").value;
+            const password = document.getElementById("password").value;
+
+            const student = students.find(s => s.id === id && s.password === password);
+
+            if(student){
+                loginForm.style.display = "none";
+                errorMessage.textContent = "";
+                gradesContainer.style.display = "block";
+                document.getElementById("fullName").textContent = student.fullName;
+                document.getElementById("age").textContent = student.age;
+                document.getElementById("sex").textContent = student.sex;
+
+                const gradesTable = document.getElementById("gradesTable");
+                gradesTable.innerHTML = "";
+                let total = 0;
+                let count = 0;
+
+                for(const [subject, grade] of Object.entries(student.grades)){
+                    const row = document.createElement("tr");
+                    row.innerHTML = `<td>${subject}</td><td>${grade}</td>`;
+                    gradesTable.appendChild(row);
+
+                    total += grade;
+                    count++;
+                }
+
+                // Compute average and round properly
+                let average = total / count;
+                average = Math.round(average); // rounds 0.5 and above up
+                document.getElementById("averageGrade").textContent = average;
+
+            } else {
+                errorMessage.textContent = "Invalid Student ID or Password.";
+            }
+        });
+
+        logoutBtn.addEventListener("click", function(){
+            gradesContainer.style.display = "none";
+            loginForm.style.display = "block";
+            loginForm.reset();
+        });
+    </script>
+</body>
+</html>
